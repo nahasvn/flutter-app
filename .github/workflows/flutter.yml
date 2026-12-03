@@ -1,0 +1,61 @@
+
+name: Flutter CI Pipeline
+
+on:
+  push:
+    branches: ["master"]
+  pull_request:
+    branches: ["master"]
+
+permissions:
+  contents: read
+
+jobs:
+  flutter-ci:
+    name: Flutter Testing and Build
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout repository
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # 2. Setup Flutter
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      # 3. Display Flutter version
+      - name: Flutter Version
+        run: flutter --version
+
+      # 4. Install dependencies
+      - name: Install Dependencies
+        run: flutter pub get
+
+      # 5. Syntax and formatting verification
+      - name: Syntax and Format Check
+        run: |
+          dart format --output=none --set-exit-if-changed .
+          flutter analyze
+
+      # 6. Unit Testing
+      - name: Run Unit Tests
+        run: flutter test
+
+      # 7. Build Verification
+      - name: Build APK
+        run: flutter build apk --release
+
+      # 8. Upload APK
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: flutter-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+      # 9. Final verification
+      - name: CI Pipeline Success
+        run: echo "All Flutter checks and build completed successfully!"
