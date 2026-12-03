@@ -12,7 +12,6 @@ import 'package:flutter_application_1/main.dart';
 
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-
     // Build the application
     await tester.pumpWidget(const MyApp());
 
@@ -27,6 +26,5 @@ void main() {
     // Verify counter increment
     expect(find.text('0'), findsNothing);
     expect(find.text('1'), findsOneWidget);
-
   });
 }
